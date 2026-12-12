@@ -1,0 +1,11 @@
+{
+  "name": "JARVIS Gesture Interface",
+  "short_name": "JARVIS",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050b16",
+  "theme_color": "#050b16",
+  "description": "A browser-based gesture-controlled JARVIS assistant.",
+  "icons": []
+}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050b16" />
+  <meta name="description" content="A browser-based, gesture-controlled JARVIS interface." />
+  <title>J.A.R.V.I.S. — Gesture Interface</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="scanlines"></div>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">J</span><div><strong>J.A.R.V.I.S.</strong><small>PERSONAL AI INTERFACE</small></div></div>
+    <div class="top-status"><span class="pulse"></span><span id="systemStatus">SYSTEM STANDBY</span><span class="top-divider"></span><span id="clock">--:--:--</span></div>
+    <button class="icon-btn" id="settingsOpen" aria-label="Open settings">⚙</button>
+  </header>
+
+  <main class="dashboard">
+    <aside class="side-panel left-panel">
+      <div class="panel-heading"><span>01 / TELEMETRY</span><i></i></div>
+      <div class="metric"><span>HAND TRACKING</span><b id="trackingValue">OFFLINE</b><div class="meter"><i id="trackingMeter"></i></div></div>
+      <div class="metric"><span>CAMERA</span><b id="cameraValue">DISABLED</b><div class="meter"><i id="cameraMeter"></i></div></div>
+      <div class="metric"><span>AI LINK</span><b id="aiValue">LOCAL MODE</b><div class="meter"><i id="aiMeter"></i></div></div>
+      <div class="mini-map"><div class="map-ring r1"></div><div class="map-ring r2"></div><div class="map-cross"></div><span>LIVE SENSOR FIELD</span></div>
+      <div class="gesture-help">
+        <div class="panel-heading"><span>GESTURE GUIDE</span><i></i></div>
+        <div class="gesture-row"><span class="gesture-icon">✋</span><div><b>OPEN PALM</b><small>Wake interface</small></div></div>
+        <div class="gesture-row"><span class="gesture-icon">🤏</span><div><b>PINCH</b><small>Click / select</small></div></div>
+        <div class="gesture-row"><span class="gesture-icon">☝</span><div><b>POINT</b><small>Move cursor</small></div></div>
+        <div class="gesture-row"><span class="gesture-icon">✊</span><div><b>FIST</b><small>Pause tracking</small></div></div>
+      </div>
+    </aside>
+
+    <section class="core-area">
+      <div class="core-label"><span>NEURAL CORE</span><span class="core-line"></span><span>MK. IV</span></div>
+      <div class="reactor-wrap">
+        <canvas id="reactor"></canvas>
+        <div class="reactor-hud hud-top">ARC REACTOR <b>ONLINE</b></div>
+        <div class="reactor-hud hud-bottom">POWER OUTPUT <b id="powerValue">87.4%</b></div>
+        <div class="core-readout"><span id="coreMessage">AWAITING INPUT</span><small>GESTURE + VOICE CONTROL</small></div>
+      </div>
+      <div class="core-controls">
+        <button class="primary-btn" id="cameraStart"><span>◎</span> ENABLE CAMERA</button>
+        <button class="secondary-btn" id="voiceToggle"><span>◖</span> VOICE ON</button>
+      </div>
+      <div class="camera-card" id="cameraCard">
+        <div class="camera-title"><span>CAMERA FEED</span><span id="cameraHint">PERMISSION REQUIRED</span></div>
+        <div class="video-wrap">
+          <video id="cameraVideo" autoplay playsinline muted></video>
+          <canvas id="handCanvas"></canvas>
+          <div class="camera-placeholder" id="cameraPlaceholder"><span>◎</span><b>CAMERA STANDBY</b><small>Your video stays in this browser.</small></div>
+          <div class="hand-cursor" id="handCursor"></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side-panel right-panel">
+      <div class="panel-heading"><span>02 / ASSISTANT</span><i></i></div>
+      <div class="assistant-state"><div class="state-orb"></div><div><b>JARVIS</b><small id="assistantState">Ready when you are.</small></div></div>
+      <div class="chat-log" id="chatLog" aria-live="polite">
+        <div class="chat-message jarvis"><small>J.A.R.V.I.S. / 00:00</small><p>Good evening. Systems are standing by. Enable your camera to begin gesture control, or type a message below.</p></div>
+      </div>
+      <form id="chatForm" class="chat-form">
+        <input id="chatInput" type="text" placeholder="Talk to JARVIS..." autocomplete="off" />
+        <button aria-label="Send message">➤</button>
+      </form>
+      <div class="quick-actions">
+        <button data-prompt="What can you do?">CAPABILITIES</button>
+        <button data-prompt="Give me a system status report.">STATUS REPORT</button>
+      </div>
+      <div class="panel-heading lower-heading"><span>03 / QUICK SYSTEMS</span><i></i></div>
+      <button class="system-action" id="togglePanels"><span>▦</span> Toggle interface panels <b>↗</b></button>
+      <button class="system-action" id="fullscreenBtn"><span>⛶</span> Fullscreen mode <b>↗</b></button>
+    </aside>
+  </main>
+
+  <div class="bottom-bar"><span>JARVIS WEB INTERFACE <b>v1.0</b></span><span>CAMERA PROCESSING: <b>ON-DEVICE</b></span><span>SECURE LOCAL SESSION</span></div>
+
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <section class="settings-modal">
+      <div class="modal-head"><div><span>CONFIGURATION</span><h2>JARVIS SETTINGS</h2></div><button class="icon-btn" id="settingsClose">✕</button></div>
+      <p class="settings-note">Connect an OpenAI-compatible API for live AI replies. Your key is kept in memory only and is not saved by this page.</p>
+      <label>API endpoint<input id="apiEndpoint" type="url" placeholder="https://api.openai.com/v1/chat/completions" /></label>
+      <label>Model<input id="apiModel" type="text" placeholder="gpt-4o-mini" /></label>
+      <label>API key<input id="apiKey" type="password" placeholder="Paste your API key for this session" autocomplete="off" /></label>
+      <div class="modal-actions"><button class="secondary-btn" id="clearApi">CLEAR</button><button class="primary-btn" id="saveSettings">SAVE FOR THIS SESSION</button></div>
+      <p class="tiny-warning">Security: GitHub Pages is a static host. Do not use this direct-browser API setup for a public app or share your key. For a public deployment, connect a private backend proxy.</p>
+    </section>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
